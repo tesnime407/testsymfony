@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Garden Details{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .garden-card { border: 1px solid #ddd; padding: 15px; border-radius: 5px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>Garden Details</h1>
+    
+    <div class="garden-card">
+        <p><b>Username : </b> {{ garden.name }} </p>
+        <p><b>Location : </b> {{ garden.location }} </p>
+        <p><b>Status : </b> {{ garden.status }} </p>
+        <p><b>Visit Date : </b> {{ garden.visitdate|date('Y-m-d') }} </p>
+    </div>
+    
+    <a href="{{ path('app_garden_list') }}">Back to list</a>
+</div>
+{% endblock %}

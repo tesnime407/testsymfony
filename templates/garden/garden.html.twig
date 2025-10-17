@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Garden List{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+    .garden-card { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 5px; }
+    .garden-card a { margin-right: 10px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>Garden List</h1>
+    
+    <a href="{{ path('app_garden_create') }}">Add New Garden</a>
+    
+    {% for garden in gardens %}
+        <div class="garden-card">
+            <p><b>Username : </b> {{ garden.name }} </p>
+            <p><b>Location : </b> {{ garden.location }} </p>
+            <p><b>Status : </b> {{ garden.status }} </p>
+            <p><b>Visit Date : </b> {{ garden.visitdate|date('Y-m-d') }} </p>
+
+            <a href="{{ path('app_garden_details', {'id': garden.id}) }}">View</a>
+            <a href="{{ path('app_garden_update', {'id': garden.id}) }}">Edit</a>
+            <a href="{{ path('app_garden_delete', {'id': garden.id}) }}" 
+               onclick="return confirm('Are you sure?');">Delete</a>
+        </div>
+    {% else %}
+        <p>No gardens found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

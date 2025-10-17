@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 600px; width: 95%; font: 18px/1.5 sans-serif; }
+    .form-wrapper { border: 1px solid #ddd; padding: 20px; border-radius: 5px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>{{ title }}</h1>
+
+    <div class="form-wrapper">
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button class="btn btn-success">{{ title }}</button>
+        {{ form_end(form) }}
+    </div>
+
+    <a href="{{ path('app_garden_list') }}">Back to list</a>
+</div>
+{% endblock %}
